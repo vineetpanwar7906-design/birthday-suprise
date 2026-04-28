@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birthday Quiz ❤️</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+      width: 300px;
+    }
+    button {
+      margin: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ff6f91;
+      color: white;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #ff3f6c;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2 id="question">Do you like surprises? 🎁</h2>
+  <div id="buttons">
+    <button onclick="next(1)">Yes 😄</button>
+    <button onclick="next(0)">No 😅</button>
+  </div>
+</div>
+
+<script>
+let step = 0;
+let score = 0;
+
+const questions = [
+  {
+    q: "Do you like surprises? 🎁",
+    a: ["Yes 😄", "No 😅"]
+  },
+  {
+    q: "Do you enjoy spending time with me? 👀",
+    a: ["Of course ❤️", "Sometimes 😜"]
+  },
+  {
+    q: "Should we go on a date soon? 🍕",
+    a: ["Yes 😍", "Maybe 🤭"]
+  },
+  {
+    q: "Final question... Do you think we could be more than friends? 💕",
+    a: ["Yes 💖", "Let’s see 😏"]
+  }
+];
+
+function next(ans) {
+  score += ans;
+  step++;
+
+  if (step < questions.length) {
+    document.getElementById("question").innerText = questions[step].q;
+    document.querySelectorAll("button")[0].innerText = questions[step].a[0];
+    document.querySelectorAll("button")[1].innerText = questions[step].a[1];
+  } else {
+    showResult();
+  }
+}
+
+function showResult() {
+  let message = "";
+
+  if (score >= 3) {
+    message = "I knew it 😍❤️ Happy Birthday! Will you be my girlfriend? 💖";
+  } else {
+    message = "Still special to me ❤️ Happy Birthday 🎂";
+  }
+
+  document.querySelector(".card").innerHTML = `<h2>${message}</h2>`;
+}
+</script>
+
+</body>
+</html>
